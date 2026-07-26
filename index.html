@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OAZ · Análise de Oportunidades Digitais</title>
+<style>
+  :root{
+    --cream:#FBF9F6;--cream-2:#F5EFE8;--sand:#EFE6DA;--brown:#6F5844;--brown-2:#8A6D52;
+    --brown-soft:#A98A6B;--ink:#4F4F4F;--ink-soft:#7a7168;--navy:#2E2E6E;--green:#46A06B;
+    --amber:#E0973A;--line:#E6DED3;--white:#ffffff;--shadow:0 8px 30px rgba(111,88,68,.10);
+    --shadow-sm:0 3px 12px rgba(111,88,68,.08);
+    --grad:linear-gradient(90deg,#E9A6C9 0%,#C9A9E0 32%,#A9C9D8 66%,#B9D8B0 100%);
+    --q-quick:#46A06B;--q-strategic:#3A63B8;--q-fill:#E0973A;--q-rethink:#9AA0A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  .topbar{background:var(--grad);color:#4a3f4f;text-align:center;font-size:12.5px;font-weight:600;letter-spacing:.02em;padding:9px 16px}
+  .topbar span{opacity:.85;font-weight:500}
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .head-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1200px;margin:0 auto;gap:24px}
+  .logo{font-weight:800;font-size:30px;letter-spacing:.14em;color:var(--ink);display:flex;align-items:center;gap:2px}
+  .logo .tag{font-size:11px;letter-spacing:.16em;color:var(--brown-soft);font-weight:600;border-left:1px solid var(--line);margin-left:10px;padding-left:10px}
+  nav.head-nav{display:flex;gap:22px;font-size:13.5px;font-weight:600;color:var(--ink);flex-wrap:wrap}
+  nav.head-nav a{opacity:.8;text-decoration:none;transition:.2s}
+  nav.head-nav a:hover{opacity:1;color:var(--brown)}
+  .hero{padding:64px 0 40px;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(1000px 400px at 85% -10%,rgba(233,166,201,.18),transparent 60%),radial-gradient(900px 400px at 5% 0%,rgba(169,201,216,.16),transparent 55%);pointer-events:none}
+  .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--brown-2);background:var(--white);border:1px solid var(--line);padding:7px 14px;border-radius:100px;box-shadow:var(--shadow-sm)}
+  .hero h1{font-size:clamp(30px,5vw,52px);line-height:1.05;margin:22px 0 14px;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+  .hero h1 em{font-style:normal;color:var(--brown)}
+  .hero p.lead{font-size:18px;max-width:760px;color:var(--ink-soft)}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .chip{background:var(--white);border:1px solid var(--line);border-radius:100px;padding:8px 15px;font-size:12.5px;font-weight:600;color:var(--brown);box-shadow:var(--shadow-sm)}
+  .chip b{color:var(--ink)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:44px 0 8px}
+  .stat{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow-sm)}
+  .stat .n{font-size:38px;font-weight:800;color:var(--brown);line-height:1}
+  .stat .l{font-size:13px;color:var(--ink-soft);margin-top:8px;font-weight:600}
+  section.blk{padding:52px 0}
+  .sec-head{margin-bottom:26px}
+  .sec-head h2{font-size:clamp(24px,3.4vw,34px);margin:0 0 8px;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+  .sec-head p{margin:0;color:var(--ink-soft);max-width:820px;font-size:16px}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brown-2);margin-bottom:10px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .panel{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow-sm)}
+  .panel h3{margin:0 0 14px;font-size:17px;color:var(--ink);display:flex;align-items:center;gap:9px}
+  .panel h3 .dotm{width:10px;height:10px;border-radius:50%}
+  .flist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .flist li{font-size:14px;color:var(--ink);padding-left:24px;position:relative}
+  .flist.has li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+  .flist.gap li:before{content:"✗";position:absolute;left:0;color:#c76b6b;font-weight:800}
+  .matrix-shell{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:30px 30px 22px;box-shadow:var(--shadow)}
+  .matrix-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+  .lg-btn{border:1px solid var(--line);background:var(--cream);border-radius:100px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:7px;color:var(--ink);transition:.15s}
+  .lg-btn .sw{width:11px;height:11px;border-radius:50%}
+  .lg-btn.off{opacity:.35}
+  .lg-btn:hover{border-color:var(--brown-soft)}
+  .plot-area{position:relative;display:grid;grid-template-columns:34px 1fr;grid-template-rows:1fr 34px;gap:0}
+  .y-axis{grid-column:1;grid-row:1;position:relative}
+  .y-axis .lbl{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brown-2)}
+  .plot{grid-column:2;grid-row:1;position:relative;height:560px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .x-axis{grid-column:2;grid-row:2;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brown-2)}
+  .quad{position:absolute;width:50%;height:50%;display:flex;padding:14px}
+  .quad.q1{top:0;left:0;background:rgba(70,160,107,.09)}
+  .quad.q2{top:0;left:50%;background:rgba(58,99,184,.09)}
+  .quad.q3{top:50%;left:0;background:rgba(224,151,58,.10)}
+  .quad.q4{top:50%;left:50%;background:rgba(154,160,166,.12)}
+  .quad .qname{font-size:12.5px;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+  .quad.q1 .qname{color:var(--q-quick)}
+  .quad.q2 .qname{color:var(--q-strategic)}
+  .quad.q3 .qname{color:var(--q-fill)}
+  .quad.q4 .qname{color:#7d838a}
+  .quad .qsub{font-size:11px;color:var(--ink-soft);font-weight:600;display:block;margin-top:2px;letter-spacing:0;text-transform:none}
+  .quad.q2,.quad.q4{justify-content:flex-end;text-align:right}
+  .quad.q3,.quad.q4{align-items:flex-end}
+  .quad.q2{align-items:flex-start}
+  .axis-mid-v{position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed rgba(111,88,68,.25)}
+  .axis-mid-h{position:absolute;top:50%;left:0;right:0;border-top:1px dashed rgba(111,88,68,.25)}
+  .dot{position:absolute;width:27px;height:27px;border-radius:50%;transform:translate(-50%,50%);display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;color:#fff;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.18);border:2px solid rgba(255,255,255,.85);transition:transform .12s, box-shadow .12s;z-index:2;padding:0;font-family:inherit;-webkit-tap-highlight-color:transparent}
+  .dot:hover,.dot:focus{transform:translate(-50%,50%) scale(1.3);z-index:6;box-shadow:0 4px 14px rgba(0,0,0,.3);outline:none}
+  .dot.hide{display:none}
+  .tip{position:fixed;z-index:100;pointer-events:none;background:#33291f;color:#fff;padding:10px 13px;border-radius:12px;font-size:12.5px;max-width:250px;box-shadow:0 10px 30px rgba(0,0,0,.28);opacity:0;transition:opacity .12s;transform:translate(-50%,0)}
+  .filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:24px;align-items:center}
+  .fbtn{border:1px solid var(--line);background:var(--white);border-radius:100px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink);transition:.15s;font-family:inherit}
+  .fbtn.active{background:var(--brown);color:#fff;border-color:var(--brown)}
+  .fbtn:hover{border-color:var(--brown-soft)}
+  .qsection{margin-bottom:40px;scroll-margin-top:90px}
+  .qsection.hide{display:none}
+  .qbanner{display:flex;align-items:center;gap:14px;padding:18px 22px;border-radius:16px;margin-bottom:20px;color:#fff}
+  .qbanner .qi{font-size:26px;font-weight:800;background:rgba(255,255,255,.22);width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+  .qbanner h3{margin:0;font-size:20px}
+  .qbanner p{margin:2px 0 0;font-size:13px;opacity:.92}
+  .qb-quick{background:linear-gradient(100deg,#46A06B,#5cb583)}
+  .qb-strategic{background:linear-gradient(100deg,#3A63B8,#5a80cf)}
+  .qb-fill{background:linear-gradient(100deg,#E0973A,#eab05f)}
+  .qb-rethink{background:linear-gradient(100deg,#8b9198,#a7adb3)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:12px;transition:.18s;position:relative;overflow:hidden}
+  .card.hide{display:none}
+  .card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+  .card:before{content:"";position:absolute;top:0;left:0;width:5px;height:100%}
+  .card.q-quick:before{background:var(--q-quick)}
+  .card.q-strategic:before{background:var(--q-strategic)}
+  .card.q-fill:before{background:var(--q-fill)}
+  .card.q-rethink:before{background:var(--q-rethink)}
+  .card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .card .num{font-size:12px;font-weight:800;color:var(--brown-soft);letter-spacing:.05em}
+  .card .cat{font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:100px;color:#fff;letter-spacing:.02em;white-space:nowrap}
+  .card h4{margin:0;font-size:16px;color:var(--ink);line-height:1.25}
+  .card .desc{font-size:13.2px;color:var(--ink-soft);margin:0}
+  .card .bench{font-size:11.5px;color:var(--brown-2);background:var(--cream-2);border-radius:10px;padding:8px 11px;line-height:1.4}
+  .metrics{display:flex;gap:16px;margin-top:auto;padding-top:6px}
+  .metric{flex:1}
+  .metric .ml{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);display:flex;justify-content:space-between;margin-bottom:5px}
+  .metric .bar{height:7px;border-radius:100px;background:var(--sand);overflow:hidden}
+  .metric .bar span{display:block;height:100%;border-radius:100px}
+  .metric.imp .bar span{background:linear-gradient(90deg,#46A06B,#7cc79a)}
+  .metric.esf .bar span{background:linear-gradient(90deg,#c98a5e,#e0973a)}
+  footer.site{background:#2c241d;color:#cdbfae;padding:44px 0 28px;margin-top:40px}
+  footer .fgrid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+  footer .logo{color:#fff}
+  footer p{font-size:13px;max-width:520px;color:#b7a996}
+  footer .disc{border-top:1px solid rgba(255,255,255,.12);margin-top:26px;padding-top:18px;font-size:11.5px;color:#8f8272}
+  .note{font-size:12.5px;color:var(--ink-soft);margin-top:12px}
+  @media (max-width:820px){
+    .two-col{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    nav.head-nav{display:none}
+    .plot{height:440px}
+    .matrix-shell{padding:18px 14px 14px}
+    .grid{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .plot{height:360px}
+    .dot{width:23px;height:23px;font-size:9px}
+    .quad{padding:9px}
+    .quad .qsub{font-size:10px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">Análise estratégica de produto digital · <span>oaz.vc · e-commerce OAZ (Eurofarma) · plataforma VTEX</span></div>
+
+<header class="site">
+  <div class="head-inner">
+    <div class="logo">O<span style="display:inline-block;transform:scaleY(.9)">Λ</span>Z <span class="tag">DIGITAL AUDIT</span></div>
+    <nav class="head-nav">
+      <a href="#contexto">Contexto</a>
+      <a href="#atual">Hoje</a>
+      <a href="#matriz">Matriz</a>
+      <a href="#q-quick">Ganhos Rápidos</a>
+      <a href="#q-strategic">Grandes Apostas</a>
+      <a href="#oportunidades">Oportunidades</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Revisão completa · Impacto × Esforço</span>
+    <h1>O que a <em>oaz.vc</em> ainda pode se tornar</h1>
+    <p class="lead">Um raio-x das oportunidades digitais do e-commerce da OAZ, de conversão e personalização a fidelização, conteúdo e novos modelos de negócio. <strong>58 melhorias</strong> avaliadas por valor e esforço, comparando o site com o estado da arte do varejo de beleza e cosméticos.</p>
+    <div class="meta-row">
+      <span class="chip"><b>Marca:</b> OAZ · Eurofarma</span>
+      <span class="chip"><b>Categorias:</b> proteção solar, repelentes, hidratantes, pós-sol, higiene</span>
+      <span class="chip"><b>Plataforma:</b> VTEX IO</span>
+      <span class="chip"><b>Benchmarks:</b> Sephora · Sallve · Boticário · Cult Beauty · Glossier</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">58</div><div class="l">oportunidades mapeadas</div></div>
+      <div class="stat"><div class="n">4</div><div class="l">quadrantes de priorização</div></div>
+      <div class="stat"><div class="n">12</div><div class="l">frentes de negócio & produto</div></div>
+      <div class="stat"><div class="n">34</div><div class="l">ganhos rápidos identificados</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="contexto">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Contexto</div>
+      <h2>Como esta análise foi feita</h2>
+      <p>Navegamos pela home, páginas de categoria e de produto do oaz.vc e mapeamos o que a loja já entrega hoje. A partir daí, cruzamos com práticas de vanguarda do varejo digital de beleza: não só tecnologia, mas modelo de negócio, retenção, conteúdo e marca. Cada oportunidade recebeu uma nota de <b>impacto</b> (valor para o negócio) e de <b>esforço</b> (complexidade de implementação), posicionando-a na matriz de priorização.</p>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="atual" style="background:var(--cream-2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Diagnóstico</div>
+      <h2>O que o site já tem e o que falta</h2>
+      <p>A base VTEX cobre o essencial de um e-commerce transacional. As maiores oportunidades estão em descoberta, personalização, retenção e construção de marca e autoridade em fotoproteção.</p>
+    </div>
+    <div class="two-col">
+      <div class="panel">
+        <h3><span class="dotm" style="background:var(--green)"></span>Já existe hoje</h3>
+        <ul class="flist has">
+          <li>Barra de frete grátis e cupom de boas-vindas (BEMVINDO 10%)</li>
+          <li>Menu por categorias e busca com autocomplete</li>
+          <li>Lista de favoritos (wishlist) e minicart</li>
+          <li>Carrossel de mais vendidos e banners de vitrine</li>
+          <li>Filtros na categoria (categoria, subcategoria, marca, faixa de preço) e ordenação</li>
+          <li>PDP com galeria, desconto no Pix, parcelamento e calculadora de frete</li>
+          <li>Avaliações nativas VTEX (reviews-and-ratings)</li>
+          <li>Newsletter, feed do Instagram e páginas institucionais</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3><span class="dotm" style="background:#c76b6b"></span>Ausente ou subutilizado</h3>
+        <ul class="flist gap">
+          <li>Nenhum quiz/diagnóstico de pele ou recomendação de FPS</li>
+          <li>Sem programa de fidelidade, assinatura ou indicação</li>
+          <li>Avaliações lentas ("Carregando avaliações…") e sem fotos/UGC</li>
+          <li>Sem cross-sell inteligente ou "monte sua rotina"</li>
+          <li>Sem conteúdo educativo/blog de fotoproteção (autoridade)</li>
+          <li>Sem WhatsApp, rastreio de pedido ou autoatendimento de trocas</li>
+          <li>Configurações soltas (ex.: vitrine "Título da Vitrine" na página de erro)</li>
+          <li>Sem carteiras digitais (Apple/Google Pay) nem recuperação de carrinho</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="matriz">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Priorização</div>
+      <h2>Matriz Impacto × Esforço</h2>
+      <p>Cada bolinha é uma oportunidade. No computador, passe o mouse para ver o nome; no celular, toque na bolinha para ir até o detalhe. Use a legenda para filtrar por frente. O canto superior esquerdo (alto valor, baixo esforço) é onde começar.</p>
+    </div>
+
+    <div class="matrix-shell">
+      <div class="matrix-top">
+        <div class="legend">
+        <button class="lg-btn" data-cat="busca"><span class="sw" style="background:#C98A5E"></span>Busca &amp; Descoberta</button>
+        <button class="lg-btn" data-cat="pdp"><span class="sw" style="background:#46A06B"></span>PDP &amp; Conversão</button>
+        <button class="lg-btn" data-cat="perso"><span class="sw" style="background:#7A5CC0"></span>Personalização &amp; IA</button>
+        <button class="lg-btn" data-cat="fidel"><span class="sw" style="background:#E0973A"></span>Fidelização &amp; Retenção</button>
+        <button class="lg-btn" data-cat="conteudo"><span class="sw" style="background:#4FA3C7"></span>Conteúdo &amp; Educação</button>
+        <button class="lg-btn" data-cat="checkout"><span class="sw" style="background:#2E9E8F"></span>Checkout &amp; Pagamento</button>
+        <button class="lg-btn" data-cat="atend"><span class="sw" style="background:#D66A8E"></span>Atendimento &amp; Pós-venda</button>
+        <button class="lg-btn" data-cat="tec"><span class="sw" style="background:#6B7280"></span>Técnico &amp; Performance</button>
+        <button class="lg-btn" data-cat="social"><span class="sw" style="background:#E8635C"></span>Social &amp; UGC</button>
+        <button class="lg-btn" data-cat="sust"><span class="sw" style="background:#7BAE4B"></span>Sustentabilidade &amp; Marca</button>
+        <button class="lg-btn" data-cat="expansao"><span class="sw" style="background:#3A63B8"></span>Expansão de Negócio</button>
+        <button class="lg-btn" data-cat="crm"><span class="sw" style="background:#B5603F"></span>CRM &amp; Marketing</button>
+        </div>
+      </div>
+      <div class="plot-area">
+        <div class="y-axis"><span class="lbl">Impacto (valor) →</span></div>
+        <div class="plot" id="plot">
+          <div class="axis-mid-v"></div>
+          <div class="axis-mid-h"></div>
+          <div class="quad q1"><div><span class="qname">Ganhos Rápidos</span><span class="qsub">Alto valor · baixo esforço · fazer já</span></div></div>
+          <div class="quad q2"><div><span class="qname">Grandes Apostas</span><span class="qsub">Alto valor · alto esforço · planejar</span></div></div>
+          <div class="quad q3"><div><span class="qname">Incrementais</span><span class="qsub">Baixo valor · baixo esforço · encaixar</span></div></div>
+          <div class="quad q4"><div><span class="qname">Repensar</span><span class="qsub">Baixo valor · alto esforço · evitar</span></div></div>
+          <button class="dot" data-cat="busca" data-id="1" style="left:59.4%;bottom:80.6%;background:#C98A5E" aria-label="Busca inteligente com IA — impacto 8, esforço 6" data-tip="Busca inteligente com IA · Busca & Descoberta · Impacto 8 · Esforço 6">1</button>
+          <button class="dot" data-cat="busca" data-id="2" style="left:30.6%;bottom:58.8%;background:#C98A5E" aria-label="Autocomplete rico — impacto 6, esforço 3" data-tip="Autocomplete rico · Busca & Descoberta · Impacto 6 · Esforço 3">2</button>
+          <button class="dot" data-cat="busca" data-id="3" style="left:41.8%;bottom:81.2%;background:#C98A5E" aria-label="Filtros por necessidade — impacto 8, esforço 4" data-tip="Filtros por necessidade · Busca & Descoberta · Impacto 8 · Esforço 4">3</button>
+          <button class="dot" data-cat="perso" data-id="4" style="left:58.8%;bottom:89.4%;background:#7A5CC0" aria-label="Quiz &#x27;Protetor ideal pra você&#x27; — impacto 9, esforço 6" data-tip="Quiz &#x27;Protetor ideal pra você&#x27; · Personalização & IA · Impacto 9 · Esforço 6">4</button>
+          <button class="dot" data-cat="pdp" data-id="5" style="left:40.0%;bottom:61.8%;background:#46A06B" aria-label="Comparador de produtos — impacto 6, esforço 4" data-tip="Comparador de produtos · PDP & Conversão · Impacto 6 · Esforço 4">5</button>
+          <button class="dot" data-cat="busca" data-id="6" style="left:41.2%;bottom:30.0%;background:#C98A5E" aria-label="Busca por voz — impacto 3, esforço 4" data-tip="Busca por voz · Busca & Descoberta · Impacto 3 · Esforço 4">6</button>
+          <button class="dot" data-cat="busca" data-id="7" style="left:28.2%;bottom:58.2%;background:#C98A5E" aria-label="Vitrines por intenção — impacto 6, esforço 3" data-tip="Vitrines por intenção · Busca & Descoberta · Impacto 6 · Esforço 3">7</button>
+          <button class="dot" data-cat="pdp" data-id="8" style="left:39.4%;bottom:90.6%;background:#46A06B" aria-label="Avaliações com foto e resumo IA — impacto 9, esforço 4" data-tip="Avaliações com foto e resumo IA · PDP & Conversão · Impacto 9 · Esforço 4">8</button>
+          <button class="dot" data-cat="pdp" data-id="9" style="left:30.6%;bottom:58.8%;background:#46A06B" aria-label="Perguntas &amp; Respostas na PDP — impacto 6, esforço 3" data-tip="Perguntas &amp; Respostas na PDP · PDP & Conversão · Impacto 6 · Esforço 3">9</button>
+          <button class="dot" data-cat="pdp" data-id="10" style="left:41.8%;bottom:61.2%;background:#46A06B" aria-label="Vídeo de aplicação — impacto 6, esforço 4" data-tip="Vídeo de aplicação · PDP & Conversão · Impacto 6 · Esforço 4">10</button>
+          <button class="dot" data-cat="pdp" data-id="11" style="left:18.8%;bottom:59.4%;background:#46A06B" aria-label="Bloco &#x27;como usar e reaplicar&#x27; — impacto 6, esforço 2" data-tip="Bloco &#x27;como usar e reaplicar&#x27; · PDP & Conversão · Impacto 6 · Esforço 2">11</button>
+          <button class="dot" data-cat="pdp" data-id="12" style="left:20.0%;bottom:61.8%;background:#46A06B" aria-label="Selos &#x27;livre de&#x27; e vegano — impacto 6, esforço 2" data-tip="Selos &#x27;livre de&#x27; e vegano · PDP & Conversão · Impacto 6 · Esforço 2">12</button>
+          <button class="dot" data-cat="conteudo" data-id="13" style="left:41.2%;bottom:40.0%;background:#4FA3C7" aria-label="Glossário de ingredientes (INCI) — impacto 4, esforço 4" data-tip="Glossário de ingredientes (INCI) · Conteúdo & Educação · Impacto 4 · Esforço 4">13</button>
+          <button class="dot" data-cat="pdp" data-id="14" style="left:48.2%;bottom:78.2%;background:#46A06B" aria-label="&#x27;Monte sua rotina&#x27; e kits — impacto 8, esforço 5" data-tip="&#x27;Monte sua rotina&#x27; e kits · PDP & Conversão · Impacto 8 · Esforço 5">14</button>
+          <button class="dot" data-cat="perso" data-id="15" style="left:39.4%;bottom:70.6%;background:#7A5CC0" aria-label="&#x27;Quem comprou também comprou&#x27; — impacto 7, esforço 4" data-tip="&#x27;Quem comprou também comprou&#x27; · Personalização & IA · Impacto 7 · Esforço 4">15</button>
+          <button class="dot" data-cat="pdp" data-id="16" style="left:30.6%;bottom:68.8%;background:#46A06B" aria-label="&#x27;Avise-me quando chegar&#x27; — impacto 7, esforço 3" data-tip="&#x27;Avise-me quando chegar&#x27; · PDP & Conversão · Impacto 7 · Esforço 3">16</button>
+          <button class="dot" data-cat="pdp" data-id="17" style="left:91.8%;bottom:71.2%;background:#46A06B" aria-label="Provador virtual AR — impacto 7, esforço 9" data-tip="Provador virtual AR · PDP & Conversão · Impacto 7 · Esforço 9">17</button>
+          <button class="dot" data-cat="pdp" data-id="18" style="left:48.8%;bottom:59.4%;background:#46A06B" aria-label="Seletor de tonalidade guiado — impacto 6, esforço 5" data-tip="Seletor de tonalidade guiado · PDP & Conversão · Impacto 6 · Esforço 5">18</button>
+          <button class="dot" data-cat="pdp" data-id="19" style="left:30.0%;bottom:71.8%;background:#46A06B" aria-label="Prova social e escassez dinâmica — impacto 7, esforço 3" data-tip="Prova social e escassez dinâmica · PDP & Conversão · Impacto 7 · Esforço 3">19</button>
+          <button class="dot" data-cat="perso" data-id="20" style="left:71.2%;bottom:80.0%;background:#7A5CC0" aria-label="Recomendação de FPS por índice UV — impacto 8, esforço 7" data-tip="Recomendação de FPS por índice UV · Personalização & IA · Impacto 8 · Esforço 7">20</button>
+          <button class="dot" data-cat="perso" data-id="21" style="left:58.2%;bottom:68.2%;background:#7A5CC0" aria-label="Home personalizada — impacto 7, esforço 6" data-tip="Home personalizada · Personalização & IA · Impacto 7 · Esforço 6">21</button>
+          <button class="dot" data-cat="perso" data-id="22" style="left:49.4%;bottom:70.6%;background:#7A5CC0" aria-label="Lembrete de recompra e reaplicação — impacto 7, esforço 5" data-tip="Lembrete de recompra e reaplicação · Personalização & IA · Impacto 7 · Esforço 5">22</button>
+          <button class="dot" data-cat="fidel" data-id="23" style="left:80.6%;bottom:78.8%;background:#E0973A" aria-label="Programa de fidelidade e cashback — impacto 8, esforço 8" data-tip="Programa de fidelidade e cashback · Fidelização & Retenção · Impacto 8 · Esforço 8">23</button>
+          <button class="dot" data-cat="fidel" data-id="24" style="left:41.8%;bottom:71.2%;background:#E0973A" aria-label="Programa de indicação — impacto 7, esforço 4" data-tip="Programa de indicação · Fidelização & Retenção · Impacto 7 · Esforço 4">24</button>
+          <button class="dot" data-cat="fidel" data-id="25" style="left:68.8%;bottom:79.4%;background:#E0973A" aria-label="Assinatura recorrente (subscribe &amp; save) — impacto 8, esforço 7" data-tip="Assinatura recorrente (subscribe &amp; save) · Fidelização & Retenção · Impacto 8 · Esforço 7">25</button>
+          <button class="dot" data-cat="fidel" data-id="26" style="left:60.0%;bottom:61.8%;background:#E0973A" aria-label="Clube VIP e níveis — impacto 6, esforço 6" data-tip="Clube VIP e níveis · Fidelização & Retenção · Impacto 6 · Esforço 6">26</button>
+          <button class="dot" data-cat="fidel" data-id="27" style="left:41.2%;bottom:50.0%;background:#E0973A" aria-label="Vale-presente digital — impacto 5, esforço 4" data-tip="Vale-presente digital · Fidelização & Retenção · Impacto 5 · Esforço 4">27</button>
+          <button class="dot" data-cat="conteudo" data-id="28" style="left:48.2%;bottom:68.2%;background:#4FA3C7" aria-label="Blog e revista de fotoproteção — impacto 7, esforço 5" data-tip="Blog e revista de fotoproteção · Conteúdo & Educação · Impacto 7 · Esforço 5">28</button>
+          <button class="dot" data-cat="conteudo" data-id="29" style="left:49.4%;bottom:60.6%;background:#4FA3C7" aria-label="Hub educativo com dermato — impacto 6, esforço 5" data-tip="Hub educativo com dermato · Conteúdo & Educação · Impacto 6 · Esforço 5">29</button>
+          <button class="dot" data-cat="social" data-id="30" style="left:40.6%;bottom:58.8%;background:#E8635C" aria-label="Instagram comprável (shoppable) — impacto 6, esforço 4" data-tip="Instagram comprável (shoppable) · Social & UGC · Impacto 6 · Esforço 4">30</button>
+          <button class="dot" data-cat="checkout" data-id="31" style="left:41.8%;bottom:71.2%;background:#2E9E8F" aria-label="Carteiras digitais no checkout — impacto 7, esforço 4" data-tip="Carteiras digitais no checkout · Checkout & Pagamento · Impacto 7 · Esforço 4">31</button>
+          <button class="dot" data-cat="checkout" data-id="32" style="left:18.8%;bottom:79.4%;background:#2E9E8F" aria-label="Frete grátis progressivo — impacto 8, esforço 2" data-tip="Frete grátis progressivo · Checkout & Pagamento · Impacto 8 · Esforço 2">32</button>
+          <button class="dot" data-cat="crm" data-id="33" style="left:30.0%;bottom:81.8%;background:#B5603F" aria-label="Recuperação de carrinho abandonado — impacto 8, esforço 3" data-tip="Recuperação de carrinho abandonado · CRM & Marketing · Impacto 8 · Esforço 3">33</button>
+          <button class="dot" data-cat="checkout" data-id="34" style="left:41.2%;bottom:60.0%;background:#2E9E8F" aria-label="Login social e guest checkout — impacto 6, esforço 4" data-tip="Login social e guest checkout · Checkout & Pagamento · Impacto 6 · Esforço 4">34</button>
+          <button class="dot" data-cat="atend" data-id="35" style="left:48.2%;bottom:68.2%;background:#D66A8E" aria-label="WhatsApp Business com bot — impacto 7, esforço 5" data-tip="WhatsApp Business com bot · Atendimento & Pós-venda · Impacto 7 · Esforço 5">35</button>
+          <button class="dot" data-cat="atend" data-id="36" style="left:39.4%;bottom:60.6%;background:#D66A8E" aria-label="Rastreamento de pedido em tempo real — impacto 6, esforço 4" data-tip="Rastreamento de pedido em tempo real · Atendimento & Pós-venda · Impacto 6 · Esforço 4">36</button>
+          <button class="dot" data-cat="atend" data-id="37" style="left:60.6%;bottom:58.8%;background:#D66A8E" aria-label="Autoatendimento de trocas e devoluções — impacto 6, esforço 6" data-tip="Autoatendimento de trocas e devoluções · Atendimento & Pós-venda · Impacto 6 · Esforço 6">37</button>
+          <button class="dot" data-cat="atend" data-id="38" style="left:41.8%;bottom:61.2%;background:#D66A8E" aria-label="Notificações transacionais por WhatsApp — impacto 6, esforço 4" data-tip="Notificações transacionais por WhatsApp · Atendimento & Pós-venda · Impacto 6 · Esforço 4">38</button>
+          <button class="dot" data-cat="atend" data-id="39" style="left:28.8%;bottom:39.4%;background:#D66A8E" aria-label="FAQ inteligente pesquisável — impacto 4, esforço 3" data-tip="FAQ inteligente pesquisável · Atendimento & Pós-venda · Impacto 4 · Esforço 3">39</button>
+          <button class="dot" data-cat="tec" data-id="40" style="left:60.0%;bottom:71.8%;background:#6B7280" aria-label="PWA e Core Web Vitals — impacto 7, esforço 6" data-tip="PWA e Core Web Vitals · Técnico & Performance · Impacto 7 · Esforço 6">40</button>
+          <button class="dot" data-cat="tec" data-id="41" style="left:41.2%;bottom:60.0%;background:#6B7280" aria-label="Acessibilidade (WCAG 2.2) — impacto 6, esforço 4" data-tip="Acessibilidade (WCAG 2.2) · Técnico & Performance · Impacto 6 · Esforço 4">41</button>
+          <button class="dot" data-cat="tec" data-id="42" style="left:38.2%;bottom:68.2%;background:#6B7280" aria-label="SEO técnico e rich snippets — impacto 7, esforço 4" data-tip="SEO técnico e rich snippets · Técnico & Performance · Impacto 7 · Esforço 4">42</button>
+          <button class="dot" data-cat="tec" data-id="43" style="left:9.4%;bottom:40.6%;background:#6B7280" aria-label="Corrigir placeholders e página 404 — impacto 4, esforço 1" data-tip="Corrigir placeholders e página 404 · Técnico & Performance · Impacto 4 · Esforço 1">43</button>
+          <button class="dot" data-cat="tec" data-id="44" style="left:40.6%;bottom:68.8%;background:#6B7280" aria-label="Programa de testes A/B e CRO — impacto 7, esforço 4" data-tip="Programa de testes A/B e CRO · Técnico & Performance · Impacto 7 · Esforço 4">44</button>
+          <button class="dot" data-cat="tec" data-id="45" style="left:31.8%;bottom:41.2%;background:#6B7280" aria-label="Gestão de consentimento (LGPD) — impacto 4, esforço 3" data-tip="Gestão de consentimento (LGPD) · Técnico & Performance · Impacto 4 · Esforço 3">45</button>
+          <button class="dot" data-cat="social" data-id="46" style="left:38.8%;bottom:59.4%;background:#E8635C" aria-label="Galeria de UGC e comunidade — impacto 6, esforço 4" data-tip="Galeria de UGC e comunidade · Social & UGC · Impacto 6 · Esforço 4">46</button>
+          <button class="dot" data-cat="social" data-id="47" style="left:30.0%;bottom:71.8%;background:#E8635C" aria-label="Avaliações incentivadas pós-compra — impacto 7, esforço 3" data-tip="Avaliações incentivadas pós-compra · Social & UGC · Impacto 7 · Esforço 3">47</button>
+          <button class="dot" data-cat="social" data-id="48" style="left:51.2%;bottom:60.0%;background:#E8635C" aria-label="Programa de afiliados e influenciadores — impacto 6, esforço 5" data-tip="Programa de afiliados e influenciadores · Social & UGC · Impacto 6 · Esforço 5">48</button>
+          <button class="dot" data-cat="sust" data-id="49" style="left:68.2%;bottom:48.2%;background:#7BAE4B" aria-label="Logística reversa de embalagens — impacto 5, esforço 7" data-tip="Logística reversa de embalagens · Sustentabilidade & Marca · Impacto 5 · Esforço 7">49</button>
+          <button class="dot" data-cat="sust" data-id="50" style="left:29.4%;bottom:40.6%;background:#7BAE4B" aria-label="Selos de sustentabilidade e reef-safe — impacto 4, esforço 3" data-tip="Selos de sustentabilidade e reef-safe · Sustentabilidade & Marca · Impacto 4 · Esforço 3">50</button>
+          <button class="dot" data-cat="expansao" data-id="51" style="left:40.6%;bottom:68.8%;background:#3A63B8" aria-label="Kits sazonais e &#x27;monte seu kit&#x27; — impacto 7, esforço 4" data-tip="Kits sazonais e &#x27;monte seu kit&#x27; · Expansão de Negócio · Impacto 7 · Esforço 4">51</button>
+          <button class="dot" data-cat="expansao" data-id="52" style="left:41.8%;bottom:51.2%;background:#3A63B8" aria-label="Localizador &#x27;onde comprar&#x27; (O2O) — impacto 5, esforço 4" data-tip="Localizador &#x27;onde comprar&#x27; (O2O) · Expansão de Negócio · Impacto 5 · Esforço 4">52</button>
+          <button class="dot" data-cat="expansao" data-id="53" style="left:78.8%;bottom:59.4%;background:#3A63B8" aria-label="Canal B2B e revenda — impacto 6, esforço 8" data-tip="Canal B2B e revenda · Expansão de Negócio · Impacto 6 · Esforço 8">53</button>
+          <button class="dot" data-cat="expansao" data-id="54" style="left:60.0%;bottom:61.8%;background:#3A63B8" aria-label="Expansão de sortimento e curadoria — impacto 6, esforço 6" data-tip="Expansão de sortimento e curadoria · Expansão de Negócio · Impacto 6 · Esforço 6">54</button>
+          <button class="dot" data-cat="pdp" data-id="55" style="left:31.2%;bottom:50.0%;background:#46A06B" aria-label="Estimativa de duração do produto — impacto 5, esforço 3" data-tip="Estimativa de duração do produto · PDP & Conversão · Impacto 5 · Esforço 3">55</button>
+          <button class="dot" data-cat="pdp" data-id="56" style="left:38.2%;bottom:38.2%;background:#46A06B" aria-label="Zoom e imagem 360° — impacto 4, esforço 4" data-tip="Zoom e imagem 360° · PDP & Conversão · Impacto 4 · Esforço 4">56</button>
+          <button class="dot" data-cat="crm" data-id="57" style="left:29.4%;bottom:50.6%;background:#B5603F" aria-label="Notificações push web e onsite — impacto 5, esforço 3" data-tip="Notificações push web e onsite · CRM & Marketing · Impacto 5 · Esforço 3">57</button>
+          <button class="dot" data-cat="crm" data-id="58" style="left:50.6%;bottom:78.8%;background:#B5603F" aria-label="CRM segmentado e jornadas — impacto 8, esforço 5" data-tip="CRM segmentado e jornadas · CRM & Marketing · Impacto 8 · Esforço 5">58</button>
+        </div>
+        <div class="x-axis">Esforço (complexidade) →</div>
+      </div>
+      <p class="note">Escalas de 1 a 10. Linha de corte no ponto médio (5,5). As posições são estimativas estratégicas para orientar priorização, não um roadmap técnico fechado.</p>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="oportunidades" style="background:var(--cream-2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Detalhamento</div>
+      <h2>As 58 oportunidades</h2>
+      <p>Organizadas pelos quadrantes da matriz. Filtre por frente de atuação para focar no que interessa.</p>
+    </div>
+    <div class="filters">
+      <button class="fbtn active" data-f="all">Todas as frentes</button>
+      <button class="fbtn" data-f="busca">Busca &amp; Descoberta</button>
+      <button class="fbtn" data-f="pdp">PDP &amp; Conversão</button>
+      <button class="fbtn" data-f="perso">Personalização &amp; IA</button>
+      <button class="fbtn" data-f="fidel">Fidelização &amp; Retenção</button>
+      <button class="fbtn" data-f="conteudo">Conteúdo &amp; Educação</button>
+      <button class="fbtn" data-f="checkout">Checkout &amp; Pagamento</button>
+      <button class="fbtn" data-f="atend">Atendimento &amp; Pós-venda</button>
+      <button class="fbtn" data-f="tec">Técnico &amp; Performance</button>
+      <button class="fbtn" data-f="social">Social &amp; UGC</button>
+      <button class="fbtn" data-f="sust">Sustentabilidade &amp; Marca</button>
+      <button class="fbtn" data-f="expansao">Expansão de Negócio</button>
+      <button class="fbtn" data-f="crm">CRM &amp; Marketing</button>
+    </div>
+    <div id="quadrants">
+      <div class="qsection" id="q-quick">
+        <div class="qbanner qb-quick">
+          <div class="qi">★</div>
+          <div><h3>Ganhos Rápidos <span style="opacity:.8;font-weight:600;font-size:14px">· 34</span></h3><p>Alto valor, baixo esforço. Priorizar imediatamente.</p></div>
+        </div>
+        <div class="grid">
+          <div class="card q-quick" id="card-32" data-cat="checkout">
+            <div class="top">
+              <span class="num">#32</span>
+              <span class="cat" style="background:#2E9E8F">Checkout &amp; Pagamento</span>
+            </div>
+            <h4>Frete grátis progressivo</h4>
+            <p class="desc">Barra &#x27;faltam R$ X para frete grátis&#x27; no carrinho e minicart.</p>
+            <div class="bench">Empurra o ticket para o limite de frete grátis.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>8/10</span></div><div class="bar"><span style="width:80%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>2/10</span></div><div class="bar"><span style="width:20%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-8" data-cat="pdp">
+            <div class="top">
+              <span class="num">#8</span>
+              <span class="cat" style="background:#46A06B">PDP &amp; Conversão</span>
+            </div>
+            <h4>Avaliações com foto e resumo IA</h4>
+            <p class="desc">Corrigir carregamento lento das avaliações e permitir fotos e resumo automático dos reviews.</p>
+            <div class="bench">Prova social é o maior driver de conversão em beleza.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>9/10</span></div><div class="bar"><span style="width:90%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-33" data-cat="crm">
+            <div class="top">
+              <span class="num">#33</span>
+              <span class="cat" style="background:#B5603F">CRM &amp; Marketing</span>
+            </div>
+            <h4>Recuperação de carrinho abandonado</h4>
+            <p class="desc">Fluxos automáticos por e-mail e WhatsApp para carrinhos parados.</p>
+            <div class="bench">Um dos maiores ROIs de CRM em e-commerce.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>8/10</span></div><div class="bar"><span style="width:80%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>3/10</span></div><div class="bar"><span style="width:30%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-3" data-cat="busca">
+            <div class="top">
+              <span class="num">#3</span>
+              <span class="cat" style="background:#C98A5E">Busca &amp; Descoberta</span>
+            </div>
+            <h4>Filtros por necessidade</h4>
+            <p class="desc">Filtrar por tipo de pele, FPS, textura, tonalidade, resistência à água, sem álcool e indicação (rosto/corpo/infantil).</p>
+            <div class="bench">Filtros de atributo de beleza (Sephora/Mecca) elevam encontrabilidade.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>8/10</span></div><div class="bar"><span style="width:80%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-11" data-cat="pdp">
+            <div class="top">
+              <span class="num">#11</span>
+              <span class="cat" style="background:#46A06B">PDP &amp; Conversão</span>
+            </div>
+            <h4>Bloco &#x27;como usar e reaplicar&#x27;</h4>
+            <p class="desc">Instruções claras de uso e frequência de reaplicação do FPS.</p>
+            <div class="bench">Educação reduz mau uso e devoluções; reforça eficácia.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>2/10</span></div><div class="bar"><span style="width:20%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-12" data-cat="pdp">
+            <div class="top">
+              <span class="num">#12</span>
+              <span class="cat" style="background:#46A06B">PDP &amp; Conversão</span>
+            </div>
+            <h4>Selos &#x27;livre de&#x27; e vegano</h4>
+            <p class="desc">Ícones de hipoalergênico, não comedogênico, vegano e sem parabenos.</p>
+            <div class="bench">Atributos clean beauty pesam na decisão.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>2/10</span></div><div class="bar"><span style="width:20%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-16" data-cat="pdp">
+            <div class="top">
+              <span class="num">#16</span>
+              <span class="cat" style="background:#46A06B">PDP &amp; Conversão</span>
+            </div>
+            <h4>&#x27;Avise-me quando chegar&#x27;</h4>
+            <p class="desc">Aviso de reposição de estoque por e-mail ou WhatsApp.</p>
+            <div class="bench">Recupera demanda perdida em rupturas.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>7/10</span></div><div class="bar"><span style="width:70%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>3/10</span></div><div class="bar"><span style="width:30%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-19" data-cat="pdp">
+            <div class="top">
+              <span class="num">#19</span>
+              <span class="cat" style="background:#46A06B">PDP &amp; Conversão</span>
+            </div>
+            <h4>Prova social e escassez dinâmica</h4>
+            <p class="desc">&#x27;Mais vendido da categoria&#x27;, &#x27;X vendidos no mês&#x27;, &#x27;últimas unidades&#x27;.</p>
+            <div class="bench">Gatilhos de urgência elevam conversão quando reais.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>7/10</span></div><div class="bar"><span style="width:70%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>3/10</span></div><div class="bar"><span style="width:30%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-47" data-cat="social">
+            <div class="top">
+              <span class="num">#47</span>
+              <span class="cat" style="background:#E8635C">Social &amp; UGC</span>
+            </div>
+            <h4>Avaliações incentivadas pós-compra</h4>
+            <p class="desc">E-mail pós-compra pedindo review com foto em troca de cupom.</p>
+            <div class="bench">Gera volume de avaliações (que hoje faltam).</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>7/10</span></div><div class="bar"><span style="width:70%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>3/10</span></div><div class="bar"><span style="width:30%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-2" data-cat="busca">
+            <div class="top">
+              <span class="num">#2</span>
+              <span class="cat" style="background:#C98A5E">Busca &amp; Descoberta</span>
+            </div>
+            <h4>Autocomplete rico</h4>
+            <p class="desc">Sugestões com imagem do produto, categorias e conteúdo já ao digitar.</p>
+            <div class="bench">Aumenta CTR da busca; hoje o site tem busca simples.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>3/10</span></div><div class="bar"><span style="width:30%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-7" data-cat="busca">
+            <div class="top">
+              <span class="num">#7</span>
+              <span class="cat" style="background:#C98A5E">Busca &amp; Descoberta</span>
+            </div>
+            <h4>Vitrines por intenção</h4>
+            <p class="desc">Merchandising dinâmico: &#x27;exposição intensa&#x27;, &#x27;dia a dia&#x27;, &#x27;para crianças&#x27;.</p>
+            <div class="bench">Curadoria por ocasião aumenta descoberta.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>3/10</span></div><div class="bar"><span style="width:30%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-9" data-cat="pdp">
+            <div class="top">
+              <span class="num">#9</span>
+              <span class="cat" style="background:#46A06B">PDP &amp; Conversão</span>
+            </div>
+            <h4>Perguntas &amp; Respostas na PDP</h4>
+            <p class="desc">Clientes perguntam, marca e comunidade respondem na própria página.</p>
+            <div class="bench">Reduz dúvidas pré-compra e chamados no SAC.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>3/10</span></div><div class="bar"><span style="width:30%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-14" data-cat="pdp">
+            <div class="top">
+              <span class="num">#14</span>
+              <span class="cat" style="background:#46A06B">PDP &amp; Conversão</span>
+            </div>
+            <h4>&#x27;Monte sua rotina&#x27; e kits</h4>
+            <p class="desc">Cross-sell inteligente que combina protetor, pós-sol e hidratante.</p>
+            <div class="bench">Aumenta ticket médio via bundle contextual.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>8/10</span></div><div class="bar"><span style="width:80%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>5/10</span></div><div class="bar"><span style="width:50%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-15" data-cat="perso">
+            <div class="top">
+              <span class="num">#15</span>
+              <span class="cat" style="background:#7A5CC0">Personalização &amp; IA</span>
+            </div>
+            <h4>&#x27;Quem comprou também comprou&#x27;</h4>
+            <p class="desc">Recomendações relacionadas por IA na PDP e no carrinho.</p>
+            <div class="bench">Recomendação responde por parte relevante da receita (Amazon-like).</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>7/10</span></div><div class="bar"><span style="width:70%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-24" data-cat="fidel">
+            <div class="top">
+              <span class="num">#24</span>
+              <span class="cat" style="background:#E0973A">Fidelização &amp; Retenção</span>
+            </div>
+            <h4>Programa de indicação</h4>
+            <p class="desc">Member-get-member: cupom para quem indica e para o indicado.</p>
+            <div class="bench">CAC baixo e crescimento orgânico (Glossier).</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>7/10</span></div><div class="bar"><span style="width:70%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-31" data-cat="checkout">
+            <div class="top">
+              <span class="num">#31</span>
+              <span class="cat" style="background:#2E9E8F">Checkout &amp; Pagamento</span>
+            </div>
+            <h4>Carteiras digitais no checkout</h4>
+            <p class="desc">Apple Pay, Google Pay e pagamento em 1 toque.</p>
+            <div class="bench">Reduz fricção e abandono no mobile.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>7/10</span></div><div class="bar"><span style="width:70%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-42" data-cat="tec">
+            <div class="top">
+              <span class="num">#42</span>
+              <span class="cat" style="background:#6B7280">Técnico &amp; Performance</span>
+            </div>
+            <h4>SEO técnico e rich snippets</h4>
+            <p class="desc">Dados estruturados de produto, avaliação e FAQ no Google.</p>
+            <div class="bench">Estrelas no resultado elevam CTR orgânico.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>7/10</span></div><div class="bar"><span style="width:70%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-44" data-cat="tec">
+            <div class="top">
+              <span class="num">#44</span>
+              <span class="cat" style="background:#6B7280">Técnico &amp; Performance</span>
+            </div>
+            <h4>Programa de testes A/B e CRO</h4>
+            <p class="desc">Cultura contínua de experimentação para otimizar conversão.</p>
+            <div class="bench">Ganhos compostos ao longo do tempo.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>7/10</span></div><div class="bar"><span style="width:70%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-51" data-cat="expansao">
+            <div class="top">
+              <span class="num">#51</span>
+              <span class="cat" style="background:#3A63B8">Expansão de Negócio</span>
+            </div>
+            <h4>Kits sazonais e &#x27;monte seu kit&#x27;</h4>
+            <p class="desc">Kits de verão, viagem e presente, além de montagem personalizada.</p>
+            <div class="bench">Aumenta ticket e cria ocasiões de compra.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>7/10</span></div><div class="bar"><span style="width:70%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-58" data-cat="crm">
+            <div class="top">
+              <span class="num">#58</span>
+              <span class="cat" style="background:#B5603F">CRM &amp; Marketing</span>
+            </div>
+            <h4>CRM segmentado e jornadas</h4>
+            <p class="desc">E-mail e automação por segmento (novos, recorrentes, inativos).</p>
+            <div class="bench">Base para todo o ciclo de vida do cliente.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>8/10</span></div><div class="bar"><span style="width:80%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>5/10</span></div><div class="bar"><span style="width:50%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-5" data-cat="pdp">
+            <div class="top">
+              <span class="num">#5</span>
+              <span class="cat" style="background:#46A06B">PDP &amp; Conversão</span>
+            </div>
+            <h4>Comparador de produtos</h4>
+            <p class="desc">Comparar FPS, preço, textura e tamanho lado a lado.</p>
+            <div class="bench">Ajuda a decidir entre FPS 30/60/70 e formatos.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-10" data-cat="pdp">
+            <div class="top">
+              <span class="num">#10</span>
+              <span class="cat" style="background:#46A06B">PDP &amp; Conversão</span>
+            </div>
+            <h4>Vídeo de aplicação</h4>
+            <p class="desc">Vídeo curto mostrando textura e modo de uso do produto.</p>
+            <div class="bench">Vídeo na PDP eleva conversão em cosméticos.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-22" data-cat="perso">
+            <div class="top">
+              <span class="num">#22</span>
+              <span class="cat" style="background:#7A5CC0">Personalização &amp; IA</span>
+            </div>
+            <h4>Lembrete de recompra e reaplicação</h4>
+            <p class="desc">Notificações de recompra baseadas na duração estimada do produto.</p>
+            <div class="bench">Aumenta LTV em consumíveis como protetor.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>7/10</span></div><div class="bar"><span style="width:70%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>5/10</span></div><div class="bar"><span style="width:50%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-28" data-cat="conteudo">
+            <div class="top">
+              <span class="num">#28</span>
+              <span class="cat" style="background:#4FA3C7">Conteúdo &amp; Educação</span>
+            </div>
+            <h4>Blog e revista de fotoproteção</h4>
+            <p class="desc">Conteúdo SEO sobre sol, pele e cuidados que atrai tráfego orgânico.</p>
+            <div class="bench">Autoridade e aquisição barata de longo prazo.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>7/10</span></div><div class="bar"><span style="width:70%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>5/10</span></div><div class="bar"><span style="width:50%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-30" data-cat="social">
+            <div class="top">
+              <span class="num">#30</span>
+              <span class="cat" style="background:#E8635C">Social &amp; UGC</span>
+            </div>
+            <h4>Instagram comprável (shoppable)</h4>
+            <p class="desc">Transformar o feed de posts em vitrine comprável; hoje só há &#x27;Seguir&#x27;.</p>
+            <div class="bench">Conecta inspiração social à conversão.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-34" data-cat="checkout">
+            <div class="top">
+              <span class="num">#34</span>
+              <span class="cat" style="background:#2E9E8F">Checkout &amp; Pagamento</span>
+            </div>
+            <h4>Login social e guest checkout</h4>
+            <p class="desc">Entrar com Google e comprar como convidado sem atrito.</p>
+            <div class="bench">Menos etapas significam mais conversão.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-35" data-cat="atend">
+            <div class="top">
+              <span class="num">#35</span>
+              <span class="cat" style="background:#D66A8E">Atendimento &amp; Pós-venda</span>
+            </div>
+            <h4>WhatsApp Business com bot</h4>
+            <p class="desc">Atendimento e SAC via WhatsApp com automação para dúvidas comuns.</p>
+            <div class="bench">Canal preferido do consumidor brasileiro.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>7/10</span></div><div class="bar"><span style="width:70%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>5/10</span></div><div class="bar"><span style="width:50%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-36" data-cat="atend">
+            <div class="top">
+              <span class="num">#36</span>
+              <span class="cat" style="background:#D66A8E">Atendimento &amp; Pós-venda</span>
+            </div>
+            <h4>Rastreamento de pedido em tempo real</h4>
+            <p class="desc">Área &#x27;Meus Pedidos&#x27; com status e rastreio integrados.</p>
+            <div class="bench">Reduz &#x27;onde está meu pedido?&#x27; e ansiedade pós-compra.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-38" data-cat="atend">
+            <div class="top">
+              <span class="num">#38</span>
+              <span class="cat" style="background:#D66A8E">Atendimento &amp; Pós-venda</span>
+            </div>
+            <h4>Notificações transacionais por WhatsApp</h4>
+            <p class="desc">Confirmação, envio e entrega avisados no WhatsApp.</p>
+            <div class="bench">Maior taxa de abertura que e-mail no Brasil.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-41" data-cat="tec">
+            <div class="top">
+              <span class="num">#41</span>
+              <span class="cat" style="background:#6B7280">Técnico &amp; Performance</span>
+            </div>
+            <h4>Acessibilidade (WCAG 2.2)</h4>
+            <p class="desc">Contraste, navegação por teclado e leitores de tela.</p>
+            <div class="bench">Amplia público e reduz risco legal.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-46" data-cat="social">
+            <div class="top">
+              <span class="num">#46</span>
+              <span class="cat" style="background:#E8635C">Social &amp; UGC</span>
+            </div>
+            <h4>Galeria de UGC e comunidade</h4>
+            <p class="desc">Fotos reais de clientes (#hashtag) na home e na PDP.</p>
+            <div class="bench">Prova social autêntica aumenta confiança.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-18" data-cat="pdp">
+            <div class="top">
+              <span class="num">#18</span>
+              <span class="cat" style="background:#46A06B">PDP &amp; Conversão</span>
+            </div>
+            <h4>Seletor de tonalidade guiado</h4>
+            <p class="desc">Escolha de cor por subtom (undertone) com referência visual real.</p>
+            <div class="bench">Reduz erro de compra em produtos com cor.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>5/10</span></div><div class="bar"><span style="width:50%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-29" data-cat="conteudo">
+            <div class="top">
+              <span class="num">#29</span>
+              <span class="cat" style="background:#4FA3C7">Conteúdo &amp; Educação</span>
+            </div>
+            <h4>Hub educativo com dermato</h4>
+            <p class="desc">Central sobre UVA/UVB, FPS e conteúdo com especialistas.</p>
+            <div class="bench">Credibilidade dermatológica reforça a marca Eurofarma.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>5/10</span></div><div class="bar"><span style="width:50%"></span></div></div>
+            </div>
+          </div><div class="card q-quick" id="card-48" data-cat="social">
+            <div class="top">
+              <span class="num">#48</span>
+              <span class="cat" style="background:#E8635C">Social &amp; UGC</span>
+            </div>
+            <h4>Programa de afiliados e influenciadores</h4>
+            <p class="desc">Links e cupons rastreáveis para criadores de conteúdo.</p>
+            <div class="bench">Escala aquisição por performance.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>5/10</span></div><div class="bar"><span style="width:50%"></span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="qsection" id="q-strategic">
+        <div class="qbanner qb-strategic">
+          <div class="qi">◆</div>
+          <div><h3>Grandes Apostas <span style="opacity:.8;font-weight:600;font-size:14px">· 12</span></h3><p>Alto valor, alto esforço. Projetos estratégicos a planejar.</p></div>
+        </div>
+        <div class="grid">
+          <div class="card q-strategic" id="card-4" data-cat="perso">
+            <div class="top">
+              <span class="num">#4</span>
+              <span class="cat" style="background:#7A5CC0">Personalização &amp; IA</span>
+            </div>
+            <h4>Quiz &#x27;Protetor ideal pra você&#x27;</h4>
+            <p class="desc">Diagnóstico de pele e rotina que recomenda o produto e monta o carrinho.</p>
+            <div class="bench">Sallve, Function of Beauty: quiz vira principal porta de conversão.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>9/10</span></div><div class="bar"><span style="width:90%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+            </div>
+          </div><div class="card q-strategic" id="card-1" data-cat="busca">
+            <div class="top">
+              <span class="num">#1</span>
+              <span class="cat" style="background:#C98A5E">Busca &amp; Descoberta</span>
+            </div>
+            <h4>Busca inteligente com IA</h4>
+            <p class="desc">Busca semântica com correção ortográfica, sinônimos e entendimento de intenção (&#x27;protetor pra rosto oleoso&#x27;).</p>
+            <div class="bench">Padrão em Sephora e Cult Beauty; reduz buscas sem resultado.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>8/10</span></div><div class="bar"><span style="width:80%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+            </div>
+          </div><div class="card q-strategic" id="card-20" data-cat="perso">
+            <div class="top">
+              <span class="num">#20</span>
+              <span class="cat" style="background:#7A5CC0">Personalização &amp; IA</span>
+            </div>
+            <h4>Recomendação de FPS por índice UV</h4>
+            <p class="desc">Geolocalização e índice UV do dia sugerem o protetor certo. Diferencial autêntico para marca solar.</p>
+            <div class="bench">Poucas marcas fazem; forte fit com o produto OAZ.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>8/10</span></div><div class="bar"><span style="width:80%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>7/10</span></div><div class="bar"><span style="width:70%"></span></div></div>
+            </div>
+          </div><div class="card q-strategic" id="card-21" data-cat="perso">
+            <div class="top">
+              <span class="num">#21</span>
+              <span class="cat" style="background:#7A5CC0">Personalização &amp; IA</span>
+            </div>
+            <h4>Home personalizada</h4>
+            <p class="desc">Vitrines adaptadas ao comportamento e histórico do visitante.</p>
+            <div class="bench">Personalização onsite eleva engajamento e conversão.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>7/10</span></div><div class="bar"><span style="width:70%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+            </div>
+          </div><div class="card q-strategic" id="card-25" data-cat="fidel">
+            <div class="top">
+              <span class="num">#25</span>
+              <span class="cat" style="background:#E0973A">Fidelização &amp; Retenção</span>
+            </div>
+            <h4>Assinatura recorrente (subscribe &amp; save)</h4>
+            <p class="desc">Recompra automática de protetor e repelente com desconto.</p>
+            <div class="bench">Receita recorrente previsível para consumíveis.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>8/10</span></div><div class="bar"><span style="width:80%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>7/10</span></div><div class="bar"><span style="width:70%"></span></div></div>
+            </div>
+          </div><div class="card q-strategic" id="card-40" data-cat="tec">
+            <div class="top">
+              <span class="num">#40</span>
+              <span class="cat" style="background:#6B7280">Técnico &amp; Performance</span>
+            </div>
+            <h4>PWA e Core Web Vitals</h4>
+            <p class="desc">Experiência app-like e otimização de LCP, INP e CLS.</p>
+            <div class="bench">Performance impacta conversão e SEO diretamente.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>7/10</span></div><div class="bar"><span style="width:70%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+            </div>
+          </div><div class="card q-strategic" id="card-23" data-cat="fidel">
+            <div class="top">
+              <span class="num">#23</span>
+              <span class="cat" style="background:#E0973A">Fidelização &amp; Retenção</span>
+            </div>
+            <h4>Programa de fidelidade e cashback</h4>
+            <p class="desc">Pontos, cashback e recompensas por compra e engajamento.</p>
+            <div class="bench">Sephora Beauty Insider é referência de retenção.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>8/10</span></div><div class="bar"><span style="width:80%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>8/10</span></div><div class="bar"><span style="width:80%"></span></div></div>
+            </div>
+          </div><div class="card q-strategic" id="card-26" data-cat="fidel">
+            <div class="top">
+              <span class="num">#26</span>
+              <span class="cat" style="background:#E0973A">Fidelização &amp; Retenção</span>
+            </div>
+            <h4>Clube VIP e níveis</h4>
+            <p class="desc">Tiers com benefícios progressivos (brindes, acesso antecipado).</p>
+            <div class="bench">Aumenta frequência e senso de pertencimento.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+            </div>
+          </div><div class="card q-strategic" id="card-37" data-cat="atend">
+            <div class="top">
+              <span class="num">#37</span>
+              <span class="cat" style="background:#D66A8E">Atendimento &amp; Pós-venda</span>
+            </div>
+            <h4>Autoatendimento de trocas e devoluções</h4>
+            <p class="desc">Fluxo self-service de RMA sem depender de e-mail ou telefone.</p>
+            <div class="bench">Reduz custo operacional e aumenta confiança.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+            </div>
+          </div><div class="card q-strategic" id="card-54" data-cat="expansao">
+            <div class="top">
+              <span class="num">#54</span>
+              <span class="cat" style="background:#3A63B8">Expansão de Negócio</span>
+            </div>
+            <h4>Expansão de sortimento e curadoria</h4>
+            <p class="desc">Ampliar linhas (portfólio Eurofarma) e curar categorias adjacentes.</p>
+            <div class="bench">Aumenta itens por pedido e recorrência.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+            </div>
+          </div><div class="card q-strategic" id="card-17" data-cat="pdp">
+            <div class="top">
+              <span class="num">#17</span>
+              <span class="cat" style="background:#46A06B">PDP &amp; Conversão</span>
+            </div>
+            <h4>Provador virtual AR</h4>
+            <p class="desc">Try-on em realidade aumentada para as tonalidades do stick facial.</p>
+            <div class="bench">Sephora Virtual Artist; alto &#x27;uau&#x27;, alta complexidade.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>7/10</span></div><div class="bar"><span style="width:70%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>9/10</span></div><div class="bar"><span style="width:90%"></span></div></div>
+            </div>
+          </div><div class="card q-strategic" id="card-53" data-cat="expansao">
+            <div class="top">
+              <span class="num">#53</span>
+              <span class="cat" style="background:#3A63B8">Expansão de Negócio</span>
+            </div>
+            <h4>Canal B2B e revenda</h4>
+            <p class="desc">Venda para clínicas, farmácias e revendedores com preço e pedido próprios.</p>
+            <div class="bench">Novo fluxo de receita de alto volume.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>6/10</span></div><div class="bar"><span style="width:60%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>8/10</span></div><div class="bar"><span style="width:80%"></span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="qsection" id="q-fill">
+        <div class="qbanner qb-fill">
+          <div class="qi">＋</div>
+          <div><h3>Incrementais <span style="opacity:.8;font-weight:600;font-size:14px">· 11</span></h3><p>Baixo valor, baixo esforço. Encaixar quando houver folga.</p></div>
+        </div>
+        <div class="grid">
+          <div class="card q-fill" id="card-43" data-cat="tec">
+            <div class="top">
+              <span class="num">#43</span>
+              <span class="cat" style="background:#6B7280">Técnico &amp; Performance</span>
+            </div>
+            <h4>Corrigir placeholders e página 404</h4>
+            <p class="desc">Remover &#x27;Título da Vitrine&#x27; e criar página de erro útil com busca e recomendações.</p>
+            <div class="bench">Detalhe de qualidade visível hoje na navegação.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>1/10</span></div><div class="bar"><span style="width:10%"></span></div></div>
+            </div>
+          </div><div class="card q-fill" id="card-55" data-cat="pdp">
+            <div class="top">
+              <span class="num">#55</span>
+              <span class="cat" style="background:#46A06B">PDP &amp; Conversão</span>
+            </div>
+            <h4>Estimativa de duração do produto</h4>
+            <p class="desc">&#x27;Este produto dura cerca de 2 meses&#x27; para orientar recompra.</p>
+            <div class="bench">Ajuda planejamento e alimenta lembretes.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>5/10</span></div><div class="bar"><span style="width:50%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>3/10</span></div><div class="bar"><span style="width:30%"></span></div></div>
+            </div>
+          </div><div class="card q-fill" id="card-57" data-cat="crm">
+            <div class="top">
+              <span class="num">#57</span>
+              <span class="cat" style="background:#B5603F">CRM &amp; Marketing</span>
+            </div>
+            <h4>Notificações push web e onsite</h4>
+            <p class="desc">Push para promoções, reposição e recompra.</p>
+            <div class="bench">Canal de reengajamento de baixo custo.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>5/10</span></div><div class="bar"><span style="width:50%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>3/10</span></div><div class="bar"><span style="width:30%"></span></div></div>
+            </div>
+          </div><div class="card q-fill" id="card-27" data-cat="fidel">
+            <div class="top">
+              <span class="num">#27</span>
+              <span class="cat" style="background:#E0973A">Fidelização &amp; Retenção</span>
+            </div>
+            <h4>Vale-presente digital</h4>
+            <p class="desc">Gift card comprável e resgatável online.</p>
+            <div class="bench">Abre ocasião de presente e antecipa receita.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>5/10</span></div><div class="bar"><span style="width:50%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+            </div>
+          </div><div class="card q-fill" id="card-39" data-cat="atend">
+            <div class="top">
+              <span class="num">#39</span>
+              <span class="cat" style="background:#D66A8E">Atendimento &amp; Pós-venda</span>
+            </div>
+            <h4>FAQ inteligente pesquisável</h4>
+            <p class="desc">Base de conhecimento com busca para autoatendimento.</p>
+            <div class="bench">Desafoga o SAC em dúvidas repetitivas.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>3/10</span></div><div class="bar"><span style="width:30%"></span></div></div>
+            </div>
+          </div><div class="card q-fill" id="card-45" data-cat="tec">
+            <div class="top">
+              <span class="num">#45</span>
+              <span class="cat" style="background:#6B7280">Técnico &amp; Performance</span>
+            </div>
+            <h4>Gestão de consentimento (LGPD)</h4>
+            <p class="desc">Banner e central de preferências de cookies conforme LGPD.</p>
+            <div class="bench">Conformidade legal e confiança.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>3/10</span></div><div class="bar"><span style="width:30%"></span></div></div>
+            </div>
+          </div><div class="card q-fill" id="card-50" data-cat="sust">
+            <div class="top">
+              <span class="num">#50</span>
+              <span class="cat" style="background:#7BAE4B">Sustentabilidade &amp; Marca</span>
+            </div>
+            <h4>Selos de sustentabilidade e reef-safe</h4>
+            <p class="desc">Comunicar fórmula reef-safe, veganismo e rastreabilidade.</p>
+            <div class="bench">Relevante para protetor solar e público consciente.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>3/10</span></div><div class="bar"><span style="width:30%"></span></div></div>
+            </div>
+          </div><div class="card q-fill" id="card-52" data-cat="expansao">
+            <div class="top">
+              <span class="num">#52</span>
+              <span class="cat" style="background:#3A63B8">Expansão de Negócio</span>
+            </div>
+            <h4>Localizador &#x27;onde comprar&#x27; (O2O)</h4>
+            <p class="desc">Mapa de farmácias e pontos parceiros que vendem OAZ.</p>
+            <div class="bench">Conecta demanda online ao varejo físico.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>5/10</span></div><div class="bar"><span style="width:50%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+            </div>
+          </div><div class="card q-fill" id="card-13" data-cat="conteudo">
+            <div class="top">
+              <span class="num">#13</span>
+              <span class="cat" style="background:#4FA3C7">Conteúdo &amp; Educação</span>
+            </div>
+            <h4>Glossário de ingredientes (INCI)</h4>
+            <p class="desc">Explicar ingredientes-chave (vit. E, niacinamida, ác. hialurônico).</p>
+            <div class="bench">Deciem e The Ordinary construíram marca sobre transparência.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+            </div>
+          </div><div class="card q-fill" id="card-56" data-cat="pdp">
+            <div class="top">
+              <span class="num">#56</span>
+              <span class="cat" style="background:#46A06B">PDP &amp; Conversão</span>
+            </div>
+            <h4>Zoom e imagem 360°</h4>
+            <p class="desc">Zoom de alta resolução e visão 360° do produto.</p>
+            <div class="bench">Compensa a ausência do toque físico.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+            </div>
+          </div><div class="card q-fill" id="card-6" data-cat="busca">
+            <div class="top">
+              <span class="num">#6</span>
+              <span class="cat" style="background:#C98A5E">Busca &amp; Descoberta</span>
+            </div>
+            <h4>Busca por voz</h4>
+            <p class="desc">Busca falada no mobile.</p>
+            <div class="bench">Diferencial de nicho, baixo uso real hoje.</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>3/10</span></div><div class="bar"><span style="width:30%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>4/10</span></div><div class="bar"><span style="width:40%"></span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="qsection" id="q-rethink">
+        <div class="qbanner qb-rethink">
+          <div class="qi">？</div>
+          <div><h3>Repensar <span style="opacity:.8;font-weight:600;font-size:14px">· 1</span></h3><p>Baixo valor, alto esforço. Só com justificativa forte.</p></div>
+        </div>
+        <div class="grid">
+          <div class="card q-rethink" id="card-49" data-cat="sust">
+            <div class="top">
+              <span class="num">#49</span>
+              <span class="cat" style="background:#7BAE4B">Sustentabilidade &amp; Marca</span>
+            </div>
+            <h4>Logística reversa de embalagens</h4>
+            <p class="desc">Reciclagem de frascos com incentivo (desconto ou pontos).</p>
+            <div class="bench">Reforça propósito e recompra (Lush, L&#x27;Occitane).</div>
+            <div class="metrics">
+              <div class="metric imp"><div class="ml"><span>Impacto</span><span>5/10</span></div><div class="bar"><span style="width:50%"></span></div></div>
+              <div class="metric esf"><div class="ml"><span>Esforço</span><span>7/10</span></div><div class="bar"><span style="width:70%"></span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap fgrid">
+    <div>
+      <div class="logo">O<span style="display:inline-block;transform:scaleY(.9)">Λ</span>Z</div>
+      <p>Análise independente de oportunidades de produto digital para o e-commerce oaz.vc. Documento de trabalho para priorização de roadmap.</p>
+    </div>
+    <div style="max-width:320px">
+      <p><b style="color:#fff">Como ler a matriz</b><br>Comece pelos <b style="color:#6fd39a">Ganhos Rápidos</b>, agende as <b style="color:#8fb0ef">Grandes Apostas</b> como projetos, encaixe os <b style="color:#f0b86a">Incrementais</b> em sobras de sprint e trate <b>Repensar</b> só com forte justificativa.</p>
+    </div>
+  </div>
+  <div class="wrap disc">OAZ é marca da Eurofarma. Este material não é peça oficial da marca; é uma revisão analítica baseada em navegação pública do site em jul/2026.</div>
+</footer>
+
+<div class="tip" id="tip"></div>
+<script>
+  // Progressive enhancement only. Everything is already visible without JS.
+  (function(){
+    var tip=document.getElementById('tip');
+    var dots=[].slice.call(document.querySelectorAll('.dot'));
+    var activeCats={}; document.querySelectorAll('.lg-btn').forEach(function(b){activeCats[b.dataset.cat]=true;});
+    function showTip(x,y,txt){tip.textContent=txt;tip.style.left=x+'px';tip.style.top=(y-16)+'px';tip.style.opacity=1;}
+    function hideTip(){tip.style.opacity=0;}
+    dots.forEach(function(el){
+      el.addEventListener('mousemove',function(ev){showTip(ev.clientX,ev.clientY,el.getAttribute('data-tip'));});
+      el.addEventListener('mouseleave',hideTip);
+      el.addEventListener('click',function(ev){
+        var card=document.getElementById('card-'+el.dataset.id);
+        var r=el.getBoundingClientRect();
+        showTip(r.left+r.width/2,r.top,el.getAttribute('data-tip'));
+        setTimeout(hideTip,1800);
+        if(card){card.scrollIntoView({behavior:'smooth',block:'center'});
+          card.style.outline='3px solid '+getComputedStyle(el).backgroundColor;
+          setTimeout(function(){card.style.outline='none';},1700);}
+      });
+    });
+    // legend filter
+    document.querySelectorAll('.lg-btn').forEach(function(b){
+      b.addEventListener('click',function(){
+        var c=b.dataset.cat; activeCats[c]=!activeCats[c];
+        b.classList.toggle('off',!activeCats[c]);
+        applyCats();
+      });
+    });
+    function applyCats(){
+      dots.forEach(function(el){el.classList.toggle('hide',!activeCats[el.dataset.cat]);});
+      document.querySelectorAll('.card').forEach(function(card){
+        card.classList.toggle('hide', !activeCats[card.dataset.cat] || (curFilter!=='all' && card.dataset.cat!==curFilter));
+      });
+      refreshSections();
+    }
+    // frente filter
+    var curFilter='all';
+    document.querySelectorAll('.fbtn').forEach(function(b){
+      b.addEventListener('click',function(){
+        curFilter=b.dataset.f;
+        document.querySelectorAll('.fbtn').forEach(function(x){x.classList.remove('active');});
+        b.classList.add('active');
+        applyCats();
+      });
+    });
+    function refreshSections(){
+      document.querySelectorAll('.qsection').forEach(function(sec){
+        var visible=sec.querySelectorAll('.card:not(.hide)').length;
+        sec.classList.toggle('hide', visible===0);
+      });
+    }
+  })();
+</script>
+</body>
+</html>
